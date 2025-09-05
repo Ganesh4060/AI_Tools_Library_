@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tools Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 AI Tools Library</h1>
+            <p>Discover the best AI tools for your projects</p>
+        </header>
+
+        <nav class="filter-nav">
+            <button class="filter-btn active" data-category="all">All Tools</button>
+            <button class="filter-btn" data-category="NLP">NLP</button>
+            <button class="filter-btn" data-category="Computer Vision">Computer Vision</button>
+            <button class="filter-btn" data-category="Code Generation">Code Generation</button>
+            <button class="filter-btn" data-category="Chatbots">Chatbots</button>
+            <button class="filter-btn" data-category="Data Analysis">Data Analysis</button>
+            <button class="filter-btn" data-category="Audio & Speech">Audio & Speech</button>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search AI tools..." />
+            <button id="addToolBtn" class="add-btn">+ Add New Tool</button>
+        </div>
+
+        <div id="loading" class="loading">Loading tools...</div>
+        <div id="toolsContainer" class="tools-grid"></div>
+
+        <!-- Add Tool Modal -->
+        <div id="addToolModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Add New AI Tool</h2>
+                <form id="addToolForm">
+                    <input type="text" id="toolName" placeholder="Tool Name" required>
+                    <textarea id="toolDescription" placeholder="Tool Description" required></textarea>
+                    <input type="url" id="toolUrl" placeholder="Tool URL" required>
+                    <select id="toolCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="NLP">NLP</option>
+                        <option value="Computer Vision">Computer Vision</option>
+                        <option value="Code Generation">Code Generation</option>
+                        <option value="Chatbots">Chatbots</option>
+                        <option value="Data Analysis">Data Analysis</option>
+                        <option value="Audio & Speech">Audio & Speech</option>
+                    </select>
+                    <button type="submit">Add Tool</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
